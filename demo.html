@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Reaksi — 7 momen (klik semuanya)</title>
+<style>
+  :root{
+    --canvas:#FFF8ED; --surface:#FFFDF8; --soft:#F8F3E9;
+    --forest:#174C32; --green:#4D7C2A; --leaf:#83AB4D; --sage:#DDE8CD;
+    --gold:#F6E3A1; --sakura:#FFE9EF; --matcha:#DDE9D7;
+    --coral:#F15D68; --amber:#FFB329; --flame:#E8552E;
+    --ink:#21362A; --muted:#686A62; --line:#E8DDCF; --danger:#B3261E;
+    --lipForest:#113D27; --lipGreen:#3B6120; --lipSurface:#E2D8C8;
+    /* ====== ANGKA YANG KAMU SETUJUI (jadi konstanta lib/ds saat port) ====== */
+    --popPress:60ms;            /* tekan: muka turun penuh */
+    --popRelease:140ms;         /* lepas: kembali dengan sedikit pantul */
+    --fillFlash:140ms;          /* ubin terisi warna jawaban */
+    --sheetRise:320ms;          /* lembar umpan balik naik dari bawah */
+    --tileTravel:260ms;         /* ubin kata terbang ke baris jawaban */
+    --progress:400ms;           /* bilah kemajuan maju */
+    --mascotBounce:380ms;       /* maskot merespons */
+    --strokeDraw:450ms;         /* satu goresan hanzi */
+    --toneGlide:700ms;          /* titik meluncur di kontur nada */
+    --easePop:cubic-bezier(.34,1.56,.64,1);   /* pantul kecil */
+    --easeRise:cubic-bezier(.16,1,.3,1);       /* naik cepat, mendarat lembut */
+    --easeTravel:cubic-bezier(.2,.8,.2,1.15);  /* terbang dengan sedikit overshoot */
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#EFE7DA;color:var(--ink);
+       font:15px/1.5 "Nunito Sans",system-ui,"Segoe UI",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:24px;margin:0 0 4px;color:var(--forest);font-weight:800}
+  .sub{color:#5c5c55;margin:0 0 14px;max-width:860px}
+  .rmbar{display:flex;align-items:center;gap:10px;background:var(--surface);
+         border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:20px}
+  .rmbar b{color:var(--forest)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+  .station{background:var(--canvas);border:1px solid var(--line);border-radius:20px;
+           padding:16px;box-shadow:0 8px 24px rgba(23,76,50,.10)}
+  .st{font-weight:800;color:var(--forest);font-size:15px;margin:0 0 2px}
+  .ss{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+
+  /* ====== POP: setiap yang bisa ditekan punya badan ====== */
+  .pop{position:relative;border-radius:16px;cursor:pointer;user-select:none;border:0;
+       font:inherit;transition:transform var(--popPress) ease, box-shadow var(--popPress) ease}
+  .pop:active{transform:translateY(var(--lip,4px)) !important;box-shadow:none !important}
+  .pop.released{transition:transform var(--popRelease) var(--easePop),
+                box-shadow var(--popRelease) var(--easePop)}
+  .btnP{--lip:5px;background:var(--forest);color:#fff;box-shadow:0 5px 0 var(--lipForest);
+        font-weight:800;padding:12px 20px;border-radius:14px}
+  .btnG{--lip:4px;background:var(--surface);color:var(--forest);border:1.5px solid var(--forest);
+        box-shadow:0 4px 0 var(--lipSurface);font-weight:800;padding:10px 18px;border-radius:14px}
+  .btnLesson{--lip:5px;background:var(--green);color:#fff;box-shadow:0 5px 0 var(--lipGreen);
+        font-weight:800;padding:12px 20px;border-radius:999px;width:100%;font-size:15px;
+        letter-spacing:.03em}
+  .btnLesson[disabled]{opacity:.5;cursor:default}
+
+  /* ====== telepon mini ====== */
+  .phone{position:relative;background:var(--surface);border:1px solid var(--line);
+         border-radius:18px;padding:14px;overflow:hidden;min-height:290px}
+  .pbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  /* bilah kemajuan ala ruas bambu — identitas Huahua, bukan bar polos */
+  .ptrack{flex:1;height:13px;background:var(--soft);border-radius:8px;overflow:hidden;
+          position:relative}
+  .ptrack::after{content:"";position:absolute;inset:0;pointer-events:none;
+          background:repeating-linear-gradient(90deg,transparent 0 24px,
+          var(--canvas) 24px 27px);border-radius:8px}
+  .pfill{height:100%;width:34%;background:linear-gradient(180deg,var(--leaf),var(--green));
+         border-radius:8px;transition:width var(--progress) var(--easeRise)}
+  .flame{width:22px;height:22px;object-fit:contain}
+  .flame.pulse{animation:flamePulse var(--mascotBounce) var(--easePop)}
+  @keyframes flamePulse{0%{transform:scale(1)}45%{transform:scale(1.35) rotate(-6deg)}100%{transform:scale(1)}}
+  .q{font-weight:800;color:var(--ink);margin:0 0 10px;font-size:14.5px}
+  /* Huahua yang bertanya — bukan teks soal polos */
+  .askRow{display:flex;align-items:flex-end;gap:8px;margin:0 0 12px}
+  .askRow img{width:40px;height:40px;object-fit:contain}
+  .askBubble{background:var(--surface);border:1.5px solid var(--line);
+             border-radius:16px 16px 16px 5px;padding:9px 12px;font-size:14px;
+             color:var(--ink)}
+  .askBubble b{color:var(--forest)}
+  .opt.correct{position:relative}
+  .opt.correct::before{content:"";position:absolute;left:12px;top:50%;
+             transform:translateY(-50%);width:20px;height:20px;
+             background:url("art/icon_check_success.png") center/contain no-repeat}
+
+  /* pilihan jawaban — bubbly Huahua, bukan kotak datar */
+  .opt{--lip:4px;display:block;width:100%;text-align:center;background:var(--surface);
+       border:1.5px solid var(--line);box-shadow:0 4px 0 var(--lipSurface);
+       border-radius:18px;padding:11px 12px;font-weight:800;font-size:16px;color:var(--ink);
+       margin-bottom:10px;
+       transition:transform var(--popPress) ease, box-shadow var(--popPress) ease,
+                  background var(--fillFlash) ease, border-color var(--fillFlash) ease}
+  .opt.correct{background:var(--matcha);border-color:var(--green);color:var(--forest)}
+  .opt.wrong{background:var(--sakura);border-color:var(--coral);color:var(--danger)}
+  .opt.dim{opacity:.45;pointer-events:none}
+
+  /* kartu umpan balik Huahua: kartu bundar MELAYANG dengan maskot, bukan bar duolingo */
+  .sheet{position:absolute;left:8px;right:8px;bottom:8px;border-radius:20px;
+         padding:12px 14px 14px;transform:translateY(130%);
+         transition:transform var(--sheetRise) var(--easeRise);
+         box-shadow:0 8px 20px rgba(23,76,50,.18)}
+  .sheet.up{transform:translateY(0)}
+  .sheet.good{background:var(--matcha);border:1.5px solid var(--green)}
+  .sheet.bad{background:var(--sakura);border:1.5px solid var(--coral)}
+  .sheet .sh{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:8px}
+  .sheet.good .sh{color:var(--forest)}
+  .sheet.bad .sh{color:var(--danger)}
+  .sheet img{width:22px;height:22px;object-fit:contain}
+  .sheet img.mHead{width:38px;height:38px}
+  .sheet .sx{font-size:13px;color:var(--ink);margin:-4px 0 10px}
+  .bambuChip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);
+             border:1px solid var(--green);color:var(--forest);font-weight:800;
+             font-size:12px;border-radius:999px;padding:3px 10px;margin-left:auto}
+  .bambuChip img{width:14px;height:14px}
+
+  /* bank kata */
+  /* baki jawaban sage — bukan garis bawah polos */
+  .slotrow{display:flex;gap:8px;flex-wrap:wrap;min-height:52px;background:var(--soft);
+           border:1.5px dashed var(--line);border-radius:16px;padding:8px;
+           margin-bottom:14px;transition:border-color var(--fillFlash) ease,
+           background var(--fillFlash) ease}
+  .slotrow.good{border-color:var(--green);border-style:solid;background:var(--matcha)}
+  .tile.correct{background:var(--matcha);border-color:var(--green);color:var(--forest)}
+  .bankrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tile{--lip:4px;background:var(--surface);border:1.5px solid var(--line);
+        box-shadow:0 4px 0 var(--lipSurface);border-radius:12px;padding:8px 14px;
+        font-weight:800;font-size:16px;color:var(--ink)}
+  .tile.ghost{visibility:hidden}
+  .fly{position:fixed;z-index:50;margin:0;transition:transform var(--tileTravel) var(--easeTravel)}
+
+  /* roleplay: avatar stage, bukan chat */
+  .rp{min-height:250px}
+  .avStage{position:relative;padding:6px 0 2px}
+  .mascotAv{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 2px;
+            transform-origin:50% 85%}
+  .mascotAv.listen{animation:avListen 900ms ease-in-out infinite}
+  @keyframes avListen{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  .mascotAv.talk{animation:avTalk 260ms ease-in-out infinite}
+  @keyframes avTalk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.94) scaleX(1.02)}}
+  .mascotAv.happy{animation:mBounce var(--mascotBounce) var(--easePop)}
+  @keyframes mBounce{0%{transform:scale(1)}40%{transform:scale(1.16) translateY(-6px)}100%{transform:scale(1)}}
+  .avStatus{font-size:11.5px;color:var(--muted);font-weight:700;min-height:16px}
+  .caption{min-height:44px;font-size:15px;font-weight:800;color:var(--ink);margin:8px 0 4px}
+  .turnChip{display:inline-flex;align-items:center;gap:6px;background:var(--matcha);
+            color:var(--forest);font-weight:800;font-size:12px;border-radius:10px;
+            padding:4px 10px;opacity:0;transform:scale(.7);margin-bottom:10px}
+  .turnChip img{width:15px;height:15px}
+  .turnChip.show{animation:confirmPop var(--mascotBounce) var(--easePop) forwards}
+  .holdBtn{--lip:5px;display:block;width:100%;background:var(--forest);color:#fff;
+           box-shadow:0 5px 0 var(--lipForest);font-weight:800;font-size:15px;
+           padding:13px 18px;border-radius:16px}
+  .holdBtn.rec{background:var(--coral);box-shadow:0 5px 0 #C24A53;
+               animation:avListen 700ms ease-in-out infinite}
+  .holdBtn[disabled]{opacity:.5}
+
+  /* hanzi */
+  .hz{display:block;margin:0 auto;transform-origin:50% 45%}
+  .hz.pulse{animation:confirmPop var(--mascotBounce) var(--easePop)}
+  .hz path{stroke:var(--ink);stroke-width:26;stroke-linecap:round;fill:none;
+           transition:stroke var(--fillFlash) ease}
+  .hz.pulse path{stroke:var(--green)}
+  .hz path.todo{stroke:var(--line)}
+  .hz path.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+                animation:drawStroke var(--strokeDraw) ease-out forwards}
+  @keyframes drawStroke{to{stroke-dashoffset:0}}
+  .miniChip{display:inline-flex;align-items:center;gap:6px;background:var(--matcha);
+            color:var(--forest);font-weight:800;font-size:12px;border-radius:10px;
+            padding:4px 10px;opacity:0;transform:scale(.7)}
+  .miniChip.show{animation:confirmPop var(--mascotBounce) var(--easePop) forwards}
+  .confirm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+           pointer-events:none;opacity:0}
+  .confirm.show{animation:confirmPop var(--mascotBounce) var(--easePop) forwards}
+  @keyframes confirmPop{0%{opacity:0;transform:scale(.6)}55%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+  .confirm img{width:56px;height:56px}
+
+  /* nada */
+  .toneBox{position:relative;height:150px;background:var(--soft);border-radius:14px;margin-bottom:12px}
+  .toneBox svg{position:absolute;inset:0;width:100%;height:100%}
+  .tonePath{stroke:var(--line);stroke-width:6;fill:none;stroke-linecap:round;
+            transition:stroke var(--fillFlash) ease}
+  .tonePath.hit{stroke:var(--green)}
+  .toneDot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--forest);
+           left:8%;top:70%;transform:translate(-50%,-50%);
+           transition:left var(--toneGlide) linear, top var(--toneGlide) var(--easeRise)}
+  .toneDot.hit{background:var(--green);animation:confirmPop var(--mascotBounce) var(--easePop)}
+  .toneLabel{font-weight:800;font-size:18px;text-align:center;color:var(--forest);margin:0 0 8px;
+             transition:color var(--fillFlash) ease}
+  .toneLabel.hit{animation:confirmPop var(--mascotBounce) var(--easePop)}
+
+  .cel{position:absolute;width:20px;height:20px;object-fit:contain;pointer-events:none;z-index:40}
+  .rm-off .cel{display:none}
+
+  /* reduced motion: keadaan tetap berubah, hiasan tidak */
+  body.rm .pop, body.rm .opt, body.rm .sheet, body.rm .pfill, body.rm .fly,
+  body.rm .toneDot, body.rm .slotrow, body.rm .tile, body.rm .tonePath,
+  body.rm .toneLabel{transition-duration:0ms !important}
+  body.rm .flame.pulse, body.rm .mascotAv, body.rm .confirm.show,
+  body.rm .turnChip.show, body.rm .miniChip.show, body.rm .hz.pulse,
+  body.rm .holdBtn.rec{animation-duration:0ms !important;animation-fill-mode:forwards}
+  body.rm .hz path.draw{animation-duration:0ms !important;animation-fill-mode:forwards}
+  body.rm .cel{display:none}
+
+  .consts{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+          padding:14px 18px;margin-top:26px}
+  .consts h2{font-size:16px;color:var(--forest);margin:0 0 8px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--forest)}
+  td code{background:var(--soft);border-radius:6px;padding:1px 6px}
+  .switch{--lip:4px;background:var(--surface);border:1.5px solid var(--forest);color:var(--forest);
+          box-shadow:0 4px 0 var(--lipSurface);border-radius:12px;font-weight:800;
+          padding:8px 14px}
+  .switch.on{background:var(--forest);color:#fff;box-shadow:0 4px 0 var(--lipForest)}
+</style>
+
+<style>
+@media (max-width:700px){.grid{grid-template-columns:1fr !important}
+ .wrap{padding:16px 12px 60px}h1{font-size:20px}.station{padding:14px}}
+.pop,.opt,.tile,.holdBtn,.switch{touch-action:manipulation}
+.backlink{display:inline-block;margin:0 0 14px;font-weight:800;color:#174C32;
+ text-decoration:none;border:1.5px solid #174C32;border-radius:12px;padding:7px 14px;
+ box-shadow:0 4px 0 #E2D8C8;background:#FFFDF8}
+</style>
+<script>document.addEventListener("touchstart",function(){},{passive:true});</script>
+</head>
+<body>
+<div class="wrap"><a class="backlink" href="./">&larr; Back to the overview</a>
+  <h1>Demo Reaksi — pratinjau RASA gerakan (HTML, bukan build Flutter)</h1>
+  <p class="sub">Klik semuanya dengan kursormu. Yang kamu setujui di sini adalah <b>angkanya</b>
+  (durasi, jarak, easing — tabel di bawah). Saat di-port ke Flutter, angka yang sama dipakai
+  sebagai konstanta di <code>lib/ds/</code>. Warna pelajaran = hijau <b>#4D7C2A</b>, CTA aplikasi =
+  hijau hutan <b>#174C32</b> (asumsi dua-warna, bilang kalau mau ditukar).</p>
+
+  <div class="rmbar">
+    <button id="rmBtn" class="pop switch">Gerak penuh</button>
+    <div><b>Toggle reduced motion.</b> Saat dikurangi: keadaan TETAP berubah (isi warna, posisi,
+    kemajuan) — hanya hiasannya yang hilang. Itu janji aksesibilitasnya.</div>
+  </div>
+  <span class="lawnote" style="margin-top:-8px"><b>Identitas:</b> mekanika reaksinya belajar dari
+  referensi, tapi WAJAHNYA Huahua — maskot yang merayakan, +bambu sebagai tanda terima, bilah
+  kemajuan ruas bambu, tombol PERIKSA/LANJUT. Bukan tiruan Duolingo.</span>
+
+  <div class="grid">
+
+    <!-- ============ 1. TEKANAN TOMBOL ============ -->
+    <div class="station">
+      <p class="st">1 · Tekanan tombol (pop)</p>
+      <p class="ss">Muka turun sejauh bibir, bibir menutup, ukuran TIDAK berubah, memantul balik saat lepas.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="pop btnP">CTA utama</button>
+        <button class="pop btnG">Sekunder</button>
+        <button class="pop tile">ubin kata</button>
+      </div>
+      <p class="ss" style="margin-top:10px">Tahan tombolnya — badannya tenggelam; lepaskan — kembali
+      dengan pantulan kecil (<code>popRelease 140ms</code>).</p>
+    </div>
+
+    <!-- ============ 2+3. JAWABAN BENAR / SALAH ============ -->
+    <div class="station">
+      <p class="st">2 + 3 · Jawaban benar / salah</p>
+      <p class="ss">Benar: ubin terisi hijau pucat, lembar hijau naik, CTA jadi hijau pelajaran,
+      kemajuan maju, api streak berdenyut. Salah: jujur — koreksi jelas, tanpa pujian.</p>
+      <div class="phone" id="ph1">
+        <div class="pbar">
+          <div class="ptrack"><div class="pfill" id="prog"></div></div>
+          <img class="flame" id="flame" src="art/streak_flame.png" alt="">
+        </div>
+        <div class="askRow">
+          <img src="art/head_only.png" alt="Huahua">
+          <div class="askBubble">Bagaimana mengatakan <b>"ruang tamu"</b>?</div>
+        </div>
+        <button class="pop opt" data-ok="0">大</button>
+        <button class="pop opt" data-ok="1">客厅</button>
+        <button class="pop opt" data-ok="0">篮球</button>
+
+        <div class="sheet good" id="shGood">
+          <div class="sh"><img class="mHead" src="art/head_only.png" alt="">Huahua bangga!
+            <span class="bambuChip"><img src="art/celebration_leaf.png" alt="">+2 bambu</span></div>
+          <button class="pop btnLesson" onclick="resetQ()">LANJUT</button>
+        </div>
+        <div class="sheet bad" id="shBad">
+          <div class="sh"><img src="art/icon_error_cross.png" alt="">Belum tepat.</div>
+          <div class="sx">Jawaban yang benar: <b>客厅</b> (kètīng)</div>
+          <button class="pop btnLesson" onclick="resetQ()">MENGERTI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 4. UBIN KATA TERBANG ============ -->
+    <div class="station">
+      <p class="st">4 · Ubin bank kata terbang + CHECK yang bereaksi di BANYAK tempat</p>
+      <p class="ss">Ketuk ubin — dia BERGERAK ke baris jawaban. Saat CHECK: ubin-ubin menyala hijau
+      berurutan, garis jawaban ikut hijau, lembar naik, kemajuan maju, api berdenyut — bukan cuma
+      tombolnya. (arrange.tokens adalah tipe langkah ASLI di klien; menunggu konten v10.)</p>
+      <div class="phone" style="min-height:260px" id="ph4">
+        <div class="pbar">
+          <div class="ptrack"><div class="pfill" id="prog4" style="width:20%"></div></div>
+          <img class="flame" id="flame4" src="art/streak_flame.png" alt="">
+        </div>
+        <div class="askRow">
+          <img src="art/head_only.png" alt="Huahua">
+          <div class="askBubble">Susun kalimatnya: <b>"Kulkasmu besar?"</b></div>
+        </div>
+        <div class="slotrow" id="slots"></div>
+        <div class="bankrow" id="bank"></div>
+        <button class="pop btnLesson" id="checkBtn" disabled>PERIKSA</button>
+        <div class="sheet good" id="shArr">
+          <div class="sh"><img class="mHead" src="art/head_only.png" alt="">Tersusun benar!
+            <span class="bambuChip"><img src="art/celebration_leaf.png" alt="">+2 bambu</span></div>
+          <div class="sx">你的冰箱大吗 — "Kulkasmu besar?"</div>
+          <button class="pop btnLesson" onclick="resetArr()">LANJUT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 5. GILIRAN ROLEPLAY SELESAI ============ -->
+    <div class="station">
+      <p class="st">5 · Giliran roleplay — bicara ke Huahua (BUKAN chat)</p>
+      <p class="ss">TAHAN tombolnya untuk bicara, lepaskan. Huahua berpikir, lalu BERBICARA
+      (mulutnya bergerak selama kalimatnya muncul), lalu momen "giliran selesai" — avatar, teks,
+      penanda giliran, dan tombol semuanya bereaksi.</p>
+      <div class="phone rp" style="text-align:center" id="ph5">
+        <div class="avStage" id="avStage">
+          <img class="mascotAv" id="rpMascot" src="art/head_only.png" alt="Huahua">
+          <div class="avStatus" id="avStatus">Huahua menunggu…</div>
+        </div>
+        <p class="caption" id="rpCaption">你好！你想喝什么？</p>
+        <div class="turnChip" id="turnChip"><img src="art/icon_check_success.png" alt="">Giliran selesai</div>
+        <button class="pop holdBtn" id="rpHold">🎙 Tahan untuk bicara</button>
+      </div>
+    </div>
+
+    <!-- ============ 6. GORESAN HANZI ============ -->
+    <div class="station">
+      <p class="st">6 · Hanzi ditulis benar</p>
+      <p class="ss">Goresan menyelesaikan dirinya lalu dikonfirmasi. (Di aplikasi: goresanmu sendiri
+      yang dinilai — ini pratinjau rasa konfirmasinya.)</p>
+      <div class="phone" style="min-height:230px;position:relative">
+        <p class="q" style="text-align:center">二 (èr) — dua goresan</p>
+        <svg class="hz" id="hzSvg" width="170" height="150" viewBox="0 0 300 260">
+          <path id="s1" class="todo" d="M70 90 H230"/>
+          <path id="s2" class="todo" d="M45 185 H255"/>
+        </svg>
+        <div class="confirm" id="hzOk"><img src="art/icon_check_success.png" alt=""></div>
+        <div style="text-align:center;min-height:26px"><span class="miniChip" id="hzChip"><img src="art/icon_check_success.png" alt="" style="width:14px;height:14px">2/2 goresan benar</span></div>
+        <button class="pop btnLesson" id="hzBtn" style="margin-top:6px">Tulis goresan</button>
+      </div>
+    </div>
+
+    <!-- ============ 7. NADA TEPAT ============ -->
+    <div class="station">
+      <p class="st">7 · Nada tepat</p>
+      <p class="ss">Nada 2 = naik. Titik suaramu meluncur mengikuti kontur — mendarat = konfirmasi hijau.</p>
+      <div class="phone" style="min-height:230px">
+        <p class="toneLabel" id="toneLabel">má — nada 2 (naik)</p>
+        <div class="toneBox" id="toneBox">
+          <svg viewBox="0 0 300 150" preserveAspectRatio="none">
+            <path class="tonePath" id="tonePath" d="M25 110 Q150 95 275 30"/>
+          </svg>
+          <div class="toneDot" id="toneDot"></div>
+        </div>
+        <div style="text-align:center;min-height:26px"><span class="miniChip" id="toneChip"><img src="art/icon_check_success.png" alt="" style="width:14px;height:14px">Nada 2 tepat!</span></div>
+        <button class="pop btnLesson" id="toneBtn">Coba ucapkan</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="consts">
+    <h2>Angka yang kamu setujui (dipindah 1:1 ke lib/ds/ saat port)</h2>
+    <table>
+      <tr><th>Konstanta</th><th>Nilai</th><th>Dipakai untuk</th></tr>
+      <tr><td><code>popPress</code></td><td>60 ms</td><td>muka tombol turun saat ditekan</td></tr>
+      <tr><td><code>popRelease</code></td><td>140 ms · pantul kecil</td><td>tombol kembali saat dilepas</td></tr>
+      <tr><td><code>fillFlash</code></td><td>140 ms</td><td>ubin jawaban terisi warna</td></tr>
+      <tr><td><code>sheetRise</code></td><td>320 ms · naik-cepat-mendarat-lembut</td><td>lembar umpan balik naik</td></tr>
+      <tr><td><code>tileTravel</code></td><td>260 ms · sedikit overshoot</td><td>ubin kata terbang</td></tr>
+      <tr><td><code>progressAdvance</code></td><td>400 ms</td><td>bilah kemajuan maju</td></tr>
+      <tr><td><code>mascotBounce</code></td><td>380 ms · pantul</td><td>maskot/api/konfirmasi merespons</td></tr>
+      <tr><td><code>strokeDraw</code></td><td>450 ms per goresan</td><td>goresan hanzi</td></tr>
+      <tr><td><code>toneGlide</code></td><td>700 ms</td><td>titik meluncur di kontur nada</td></tr>
+      <tr><td><code>tileFlashStagger</code></td><td>60 ms per ubin</td><td>ubin menyala berurutan saat CHECK</td></tr>
+      <tr><td><code>talkPulse</code></td><td>260 ms berulang</td><td>mulut/badan Huahua saat berbicara</td></tr>
+      <tr><td><code>captionType</code></td><td>90 ms per karakter</td><td>kalimat Huahua muncul selagi ia bicara</td></tr>
+    </table>
+    <p class="ss" style="margin-top:8px"><b>Aturan cakupan (permintaanmu):</b> di layar pelajaran inti,
+    sebuah momen sukses harus menyentuh <b>2–3 aspek layar sekaligus</b> (konten yang dijawab + lembar/
+    penanda + kemajuan/streak) — bukan hanya area di sekitar tombol. Pengaturan &amp; CTA cepat dikecualikan.</p>
+    <p class="ss" style="margin-top:8px">Aturan yang dijaga: tidak ada perayaan sebelum server menilai
+    (di demo ini "server" disimulasikan); keadaan salah selalu jujur; reduced motion tetap
+    menyampaikan informasi; semua gambar aset yang sudah disetujui — tidak ada seni digambar kode
+    (goresan hanzi &amp; kontur nada adalah konten pengajaran, bukan hiasan).</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const rm = () => document.body.classList.contains("rm");
+
+/* pop release bounce: add .released on pointerup for the springy return */
+document.addEventListener("pointerdown", e => {
+  const p = e.target.closest(".pop"); if (p) p.classList.remove("released");
+});
+document.addEventListener("pointerup", e => {
+  const p = e.target.closest(".pop"); if (p) { p.classList.add("released");
+    setTimeout(() => p.classList.remove("released"), 200); }
+});
+
+/* reduced motion toggle */
+const rmBtn = document.getElementById("rmBtn");
+rmBtn.addEventListener("click", () => {
+  document.body.classList.toggle("rm");
+  const on = rm();
+  rmBtn.textContent = on ? "Gerak dikurangi" : "Gerak penuh";
+  rmBtn.classList.toggle("on", on);
+});
+
+/* ---------- 2+3 benar/salah ---------- */
+const shGood = document.getElementById("shGood"), shBad = document.getElementById("shBad");
+const prog = document.getElementById("prog"), flame = document.getElementById("flame");
+let answered = false;
+document.querySelectorAll("#ph1 .opt").forEach(o => o.addEventListener("click", () => {
+  if (answered) return; answered = true;
+  const ok = o.dataset.ok === "1";
+  o.classList.add(ok ? "correct" : "wrong");
+  document.querySelectorAll("#ph1 .opt").forEach(x => { if (x !== o) x.classList.add("dim"); });
+  if (!ok) { const r = document.querySelector('#ph1 .opt[data-ok="1"]'); r.classList.add("correct"); }
+  setTimeout(() => {
+    (ok ? shGood : shBad).classList.add("up");
+    if (ok) { prog.style.width = "58%"; flame.classList.add("pulse");
+      setTimeout(() => flame.classList.remove("pulse"), 500); celebrate(flame); }
+  }, rm() ? 0 : 180);
+}));
+function resetQ(){
+  answered = false;
+  shGood.classList.remove("up"); shBad.classList.remove("up");
+  document.querySelectorAll("#ph1 .opt").forEach(x => x.classList.remove("correct","wrong","dim"));
+  prog.style.width = "34%";
+}
+
+/* celebration leaves (approved asset, decorative -> off under reduced motion) */
+function celebrate(anchor){
+  if (rm()) return;
+  const r = anchor.getBoundingClientRect();
+  for (let i = 0; i < 6; i++){
+    const l = document.createElement("img");
+    l.src = "art/celebration_leaf.png"; l.className = "cel";
+    l.style.left = (r.left + r.width/2) + "px"; l.style.top = (r.top + r.height/2) + "px";
+    document.body.appendChild(l);
+    const dx = (Math.random()-0.5)*140, dy = -40 - Math.random()*70;
+    l.animate([
+      {transform:"translate(0,0) rotate(0deg)", opacity:1},
+      {transform:`translate(${dx}px,${dy}px) rotate(${(Math.random()-0.5)*180}deg)`, opacity:0}
+    ], {duration:700, easing:"cubic-bezier(.16,1,.3,1)"}).onfinish = () => l.remove();
+  }
+}
+
+/* ---------- 4 bank kata (FLIP travel) ---------- */
+const WORDS = ["你的","冰箱","大","吗"];
+const bank = document.getElementById("bank"), slots = document.getElementById("slots");
+const checkBtn = document.getElementById("checkBtn");
+WORDS.slice().sort(() => Math.random() - .5).forEach(w => {
+  const t = document.createElement("button");
+  t.className = "pop tile"; t.textContent = w; t.dataset.w = w;
+  t.addEventListener("click", () => moveTile(t));
+  bank.appendChild(t);
+});
+function moveTile(t){
+  const from = t.getBoundingClientRect();
+  const target = (t.parentElement === bank) ? slots : bank;
+  const ghost = t.cloneNode(true); ghost.classList.add("ghost");
+  target.appendChild(t);
+  const to = t.getBoundingClientRect();
+  if (!rm()){
+    t.style.visibility = "hidden";
+    const f = t.cloneNode(true); f.classList.add("fly");
+    f.style.left = from.left + "px"; f.style.top = from.top + "px";
+    f.style.visibility = "visible";
+    document.body.appendChild(f);
+    requestAnimationFrame(() => {
+      f.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px)`;
+    });
+    setTimeout(() => { f.remove(); t.style.visibility = "visible"; }, 290);
+  }
+  ghost.remove();
+  checkBtn.disabled = slots.children.length !== WORDS.length;
+}
+/* CHECK = reaksi di BANYAK tempat sekaligus (revisi #1) */
+const shArr = document.getElementById("shArr");
+const prog4 = document.getElementById("prog4"), flame4 = document.getElementById("flame4");
+checkBtn.addEventListener("click", () => {
+  if (checkBtn.disabled) return;
+  const placed = Array.from(slots.children);
+  placed.forEach((t, i) => setTimeout(() => t.classList.add("correct"),
+    rm() ? 0 : i * 60));                                   /* tileFlashStagger 60ms */
+  slots.classList.add("good");
+  const after = rm() ? 0 : placed.length * 60 + 120;
+  setTimeout(() => {
+    shArr.classList.add("up");
+    prog4.style.width = "62%";
+    flame4.classList.add("pulse");
+    setTimeout(() => flame4.classList.remove("pulse"), 500);
+    celebrate(slots); celebrate(checkBtn);
+  }, after);
+});
+function resetArr(){
+  shArr.classList.remove("up"); slots.classList.remove("good");
+  prog4.style.width = "20%";
+  Array.from(slots.children).forEach(t => { t.classList.remove("correct"); moveTile(t); });
+  checkBtn.disabled = true;
+}
+
+/* ---------- 5 roleplay: TAHAN untuk bicara ke avatar (revisi #2 — bukan chat) ---------- */
+const rpHold = document.getElementById("rpHold"), rpMascot = document.getElementById("rpMascot");
+const avStatus = document.getElementById("avStatus"), rpCaption = document.getElementById("rpCaption");
+const turnChip = document.getElementById("turnChip");
+const REPLY = "好的！一杯热茶，马上来。";
+let holding = false, turnBusy = false;
+function startHold(e){
+  if (turnBusy || holding) return; holding = true; e.preventDefault();
+  turnChip.classList.remove("show");
+  rpHold.classList.add("rec"); rpHold.textContent = "🎙 Mendengarkan…";
+  rpMascot.classList.add("listen"); avStatus.textContent = "Huahua mendengarkan…";
+  rpCaption.textContent = "";
+}
+function endHold(){
+  if (!holding) return; holding = false; turnBusy = true;
+  rpHold.classList.remove("rec"); rpHold.disabled = true;
+  rpHold.textContent = "🎙 Tahan untuk bicara";
+  rpMascot.classList.remove("listen"); avStatus.textContent = "Huahua berpikir…";
+  setTimeout(() => {
+    avStatus.textContent = "Huahua berbicara…";
+    rpMascot.classList.add("talk");                        /* lipsync stand-in */
+    if (rm()) { rpCaption.textContent = REPLY; finishTurn(); return; }
+    let i = 0;
+    const iv = setInterval(() => {
+      rpCaption.textContent = REPLY.slice(0, ++i);
+      if (i >= REPLY.length) { clearInterval(iv); finishTurn(); }
+    }, 90);
+  }, rm() ? 10 : 900);
+}
+function finishTurn(){
+  setTimeout(() => {
+    rpMascot.classList.remove("talk");
+    rpMascot.classList.add("happy");
+    setTimeout(() => rpMascot.classList.remove("happy"), 450);
+    avStatus.textContent = "Giliranmu!";
+    turnChip.classList.add("show");
+    celebrate(rpMascot);
+    rpHold.disabled = false; turnBusy = false;
+  }, rm() ? 0 : 250);
+}
+rpHold.addEventListener("pointerdown", startHold);
+rpHold.addEventListener("pointerup", endHold);
+rpHold.addEventListener("pointerleave", () => holding && endHold());
+
+/* ---------- 6 hanzi: konfirmasi menyentuh KARAKTERNYA, bukan cuma tombol ---------- */
+const hzBtn = document.getElementById("hzBtn"), hzOk = document.getElementById("hzOk");
+const hzSvg = document.getElementById("hzSvg"), hzChip = document.getElementById("hzChip");
+const s1 = document.getElementById("s1"), s2 = document.getElementById("s2");
+[s1, s2].forEach(p => p.style.setProperty("--len", p.getTotalLength()));
+hzBtn.addEventListener("click", () => {
+  [s1, s2].forEach(p => { p.classList.remove("draw"); p.classList.add("todo"); void p.getBoundingClientRect(); });
+  hzOk.classList.remove("show"); hzChip.classList.remove("show"); hzSvg.classList.remove("pulse");
+  const t1 = rm() ? 0 : 450, gap = rm() ? 0 : 120;
+  s1.classList.remove("todo"); s1.classList.add("draw");
+  setTimeout(() => { s2.classList.remove("todo"); s2.classList.add("draw"); }, t1 + gap);
+  setTimeout(() => {
+    hzSvg.classList.add("pulse");          /* karakter menghijau + berdenyut */
+    hzOk.classList.add("show");
+    hzChip.classList.add("show");          /* penghitung goresan ikut hadir */
+    celebrate(hzSvg);                       /* perayaan di karakter, bukan tombol */
+    setTimeout(() => hzSvg.classList.remove("pulse"), 600);
+  }, (t1 + gap) * 2 + 60);
+});
+
+/* ---------- 7 nada: kontur + label + chip ikut bereaksi ---------- */
+const toneBtn = document.getElementById("toneBtn"), toneDot = document.getElementById("toneDot");
+const tonePath = document.getElementById("tonePath"), toneLabel = document.getElementById("toneLabel");
+const toneChip = document.getElementById("toneChip");
+toneBtn.addEventListener("click", () => {
+  toneDot.classList.remove("hit"); tonePath.classList.remove("hit");
+  toneLabel.classList.remove("hit"); toneChip.classList.remove("show");
+  toneDot.style.left = "8%"; toneDot.style.top = "70%";
+  void toneDot.getBoundingClientRect();
+  toneDot.style.left = "92%"; toneDot.style.top = "20%";
+  setTimeout(() => {
+    toneDot.classList.add("hit");
+    tonePath.classList.add("hit");         /* konturnya sendiri menghijau */
+    toneLabel.classList.add("hit");        /* kata yang diucap ikut merespons */
+    toneChip.classList.add("show");
+    celebrate(toneDot);                     /* perayaan di titik mendarat */
+  }, rm() ? 20 : 720);
+});
+</script>
+</body>
+</html>

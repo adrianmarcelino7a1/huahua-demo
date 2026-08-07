@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huahua — for the designer</title>
+<meta name="description" content="What Huahua is, what already works, what is broken,
+ and what still needs designing.">
+<style>
+@font-face{font-family:Cat;font-weight:400;font-display:swap;src:url(cat-reg.ttf)}
+@font-face{font-family:Cat;font-weight:700;font-display:swap;src:url(cat-bold.ttf)}
+:root{
+  --canvas:#FFF8ED; --surface:#FFFDF8; --soft:#F4EDE1; --line:#E4D9C8;
+  --ink:#21362A; --muted:#6B675C; --forest:#174C32; --lime:#A8D83E;
+  --ok:#4D7C2A; --warn:#C98A12; --half:#2F6E8F; --none:#B5485A;
+}
+@media (prefers-color-scheme:dark){:root{
+  --canvas:#121A15; --surface:#1A251E; --soft:#212E25; --line:#2E3D33;
+  --ink:#E7EDE4; --muted:#9AA898; --forest:#8FC79E; --lime:#A8D83E;
+  --ok:#8FC79E; --warn:#E0B84A; --half:#7FB6D4; --none:#F0919E;
+}}
+:root[data-theme="dark"]{
+  --canvas:#121A15; --surface:#1A251E; --soft:#212E25; --line:#2E3D33;
+  --ink:#E7EDE4; --muted:#9AA898; --forest:#8FC79E;
+  --ok:#8FC79E; --warn:#E0B84A; --half:#7FB6D4; --none:#F0919E;
+}
+:root[data-theme="light"]{
+  --canvas:#FFF8ED; --surface:#FFFDF8; --soft:#F4EDE1; --line:#E4D9C8;
+  --ink:#21362A; --muted:#6B675C; --forest:#174C32;
+  --ok:#4D7C2A; --warn:#C98A12; --half:#2F6E8F; --none:#B5485A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);
+  font-family:Cat,system-ui,sans-serif;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 90px}
+a{color:var(--forest)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700;
+  letter-spacing:-.02em;text-wrap:balance;color:var(--forest)}
+h2{font-size:clamp(21px,3.4vw,27px);margin:0 0 8px;font-weight:700;
+  letter-spacing:-.01em;color:var(--forest)}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:clamp(16px,2.1vw,19px);color:var(--muted);max-width:60ch}
+header.top{padding:60px 0 30px}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 14px}
+section.blk{padding:34px 0;border-top:1px solid var(--line)}
+.cta{display:inline-flex;align-items:center;gap:9px;background:var(--forest);
+  color:var(--canvas);font-weight:700;text-decoration:none;padding:14px 22px;
+  border-radius:999px;box-shadow:0 5px 0 #0C2C1D;margin-top:6px;font-size:15px}
+.cta:active{transform:translateY(5px);box-shadow:none}
+:root[data-theme="dark"] .cta,
+@media (prefers-color-scheme:dark){.cta{color:#12211A}}
+
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;
+  margin:18px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px}
+.stat b{display:block;font-size:27px;font-weight:700;color:var(--forest);line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.04em;
+  text-transform:uppercase;font-weight:700}
+
+.band{display:grid;grid-template-columns:250px 1fr;gap:26px;padding:24px 0;
+  border-top:1px dashed var(--line)}
+.band:first-of-type{border-top:0}
+.bandhead h3{font-size:19px;display:flex;align-items:baseline;gap:9px}
+.bandhead h3 em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted);
+  background:var(--soft);border-radius:7px;padding:2px 8px}
+.bandhead p{font-size:13.5px;color:var(--muted);margin:0}
+.items{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;align-content:start}
+.items li{background:var(--surface);border:1px solid var(--line);border-radius:13px;
+  padding:12px 14px;border-left:4px solid var(--line)}
+.items b{display:block;font-size:14.5px;margin-bottom:2px}
+.items span{font-size:13px;color:var(--muted)}
+.works .items li{border-left-color:var(--ok)}
+.rough .items li{border-left-color:var(--warn)}
+.half  .items li{border-left-color:var(--half)}
+.missing .items li{border-left-color:var(--none)}
+.works .bandhead h3{color:var(--ok)}
+.rough .bandhead h3{color:var(--warn)}
+.half  .bandhead h3{color:var(--half)}
+.missing .bandhead h3{color:var(--none)}
+
+.gsec{margin:0 0 30px}
+.gb{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.gal{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+figure{margin:0;display:flex;flex-direction:column;gap:7px}
+figure img{width:100%;height:auto;border-radius:13px;border:1px solid var(--line);
+  display:block;background:var(--surface)}
+figcaption{font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:460px}
+th,td{text-align:left;padding:9px 15px;border-bottom:1px solid var(--line)}
+th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:700}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--soft);
+  padding:2px 7px;border-radius:6px;color:var(--forest);font-weight:700}
+
+.note{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:20px 22px;margin:16px 0}
+.note.pin{border-left:5px solid var(--lime)}
+.note p:last-child{margin-bottom:0}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:7px}
+footer{border-top:1px solid var(--line);padding:26px 0 0;font-size:12.5px;
+  color:var(--muted)}
+@media (max-width:760px){
+  .band{grid-template-columns:1fr;gap:12px}
+  header.top{padding:38px 0 22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">Huahua · learning Mandarin, for Indonesians</p>
+  <h1>Here is the whole app,<br>honestly.</h1>
+  <p class="lede">What it is, what already works, what is broken, and what still needs
+  designing. Every picture below is a real screenshot from the app itself — not a
+  mockup.</p>
+  <a class="cta" href="demo.html">Play with the animations &rarr;</a>
+</header>
+
+<section class="blk">
+  <h2>What the app is</h2>
+  <p>Huahua teaches Mandarin to people who speak Indonesian. It is a phone app,
+  Android first. A learner picks one of four paths — Travel, HSK, Business, or Daily
+  Conversation — and works through short lessons. There is a panda mascot called
+  Huahua, a streak, a daily mission, and bamboo you earn as you go.</p>
+  <p>Alongside the lessons there is an HSK mock exam, a tone trainer, a character
+  writing lab, a vocabulary system, and a roleplay partner you speak to out loud.</p>
+</section>
+
+<section class="blk">
+  <h2>The one thing to understand first</h2>
+  <div class="note pin">
+  <p><b>The content and the screens are separate.</b> There are 926 lessons, over 5,000
+  vocabulary words, and six HSK levels in this app. That does <i>not</i> mean thousands
+  of screens.</p>
+  <p>Every multiple-choice question in the whole app uses the same layout. You design
+  that layout once and it serves all of them, forever. Same for listening, for building
+  a sentence, for writing a character.</p>
+  <p><b>So the real job is about 26 screens and 16 question layouts.</b> Not thousands.</p>
+  </div>
+  <div class="big">
+    <div class="stat"><b>26</b><span>Screens</span></div>
+    <div class="stat"><b>16</b><span>Question layouts</span></div>
+    <div class="stat"><b>13</b><span>Popups &amp; sheets</span></div>
+    <div class="stat"><b>4</b><span>Empty states</span></div>
+    <div class="stat"><b>20</b><span>Parts already built</span></div>
+  </div>
+</section>
+
+<section class="blk">
+  <h2>Where every feature actually stands</h2>
+  <p class="lede" style="margin-bottom:22px">Four groups. Nothing here is rounded up.</p>
+  <section class="band works"><div class="bandhead"><h3>Works now<em>12</em></h3><p>You can open it on a phone today and it does its job.</p></div><ul class="items"><li><b>Home</b><span>Streak, daily mission, the four track cards, bamboo panel.</span></li><li><b>Lessons</b><span>A lesson opens, answers save, the server grades them, the lesson finishes with a real score.</span></li><li><b>Four tracks</b><span>926 real lessons live: Travel 34, HSK 639, Business 94, Daily 159.</span></li><li><b>HSK mock test</b><span>Six levels. Reading and listening with real audio. Submit, get scored, see your history.</span></li><li><b>Hanzi Lab</b><span>Character grid and a stroke-writing drill.</span></li><li><b>Tone Lab</b><span>Tone explanations, minimal pairs, and a drill.</span></li><li><b>Grammar</b><span>A pattern guide, plus grammar steps inside lessons.</span></li><li><b>Study</b><span>Word list, review queue, and your saved mistakes.</span></li><li><b>Trap Duel</b><span>A quick game on words that are easy to confuse.</span></li><li><b>Sign up and sign in</b><span>Google sign-in and the full first-run flow.</span></li><li><b>Profile and settings</b><span>Account details and preferences.</span></li><li><b>Bamboo progress</b><span>The panda evolution screen.</span></li></ul></section><section class="band rough"><div class="bandhead"><h3>Works, but wrong<em>5</em></h3><p>It runs, so it looks finished — but something in it is incorrect and a learner would notice.</p></div><ul class="items"><li><b>Hanzi readings</b><span>13 characters show the wrong pronunciation.</span></li><li><b>Home resume</b><span>Tapping continue sometimes opens the wrong track.</span></li><li><b>Lesson hints</b><span>The hint button is there; the hint text never appears.</span></li><li><b>Lesson audio</b><span>Only 4 of 926 lessons have their listening audio. The rest say so honestly instead of faking it.</span></li><li><b>Roleplay preset names</b><span>Titles show a raw “|” from the data.</span></li></ul></section><section class="band half"><div class="bandhead"><h3>Half done<em>4</em></h3><p>Built and visible, but the part that makes it useful is switched off.</p></div><ul class="items"><li><b>Roleplay conversation</b><span>You can open it and set voice, speed and personality. You cannot hold a real conversation yet.</span></li><li><b>Speaking scores</b><span>Recording works; the scoring is not connected.</span></li><li><b>Bamboo rewards</b><span>The balance honestly shows 0 because awarding is off.</span></li><li><b>Ask Huahua (in-lesson tutor)</b><span>The panel opens and knows where you are. Your message does not send.</span></li></ul></section><section class="band missing"><div class="bandhead"><h3>Not built<em>6</em></h3><p>Nothing exists yet. If you design it, you are designing it from scratch.</p></div><ul class="items"><li><b>Paying</b><span>No purchase, subscription or restore flow.</span></li><li><b>Apple sign-in</b><span>Google only right now.</span></li><li><b>iPhone version</b><span>Android first. iOS comes after.</span></li><li><b>Delete / export my data</b><span>The screens do not exist.</span></li><li><b>Notifications</b><span>The settings screen exists; nothing is ever sent.</span></li><li><b>Celebrate, Gallery, Wall, Mastery, Review</b><span>These screens render but have nothing on the design system.</span></li></ul></section>
+</section>
+
+<section class="blk">
+  <h2>Every screen</h2>
+  <p class="lede" style="margin-bottom:22px">Taken straight from the app's own tests, so
+  this is exactly what a learner sees.</p>
+  <div class="gsec"><h3>Home</h3><p class="gb">The screen everyone lands on. This one is signed off — please match it.</p><div class="gal"><figure><img loading="lazy" src="screens/home.png" alt="Home"><figcaption>Home</figcaption></figure><figure><img loading="lazy" src="screens/home_loading.png" alt="Loading"><figcaption>Loading</figcaption></figure><figure><img loading="lazy" src="screens/home_offline.png" alt="No connection"><figcaption>No connection</figcaption></figure><figure><img loading="lazy" src="screens/home_error.png" alt="Something failed"><figcaption>Something failed</figcaption></figure><figure><img loading="lazy" src="screens/home_small.png" alt="Small phone, 320px"><figcaption>Small phone, 320px</figcaption></figure></div></div><div class="gsec"><h3>Inside a lesson</h3><p class="gb">One screen, sixteen different question layouts. Four of them here.</p><div class="gal"><figure><img loading="lazy" src="screens/lesson_choice.png" alt="Pick the answer"><figcaption>Pick the answer</figcaption></figure><figure><img loading="lazy" src="screens/lesson_choice_answered.png" alt="You picked — not graded yet"><figcaption>You picked — not graded yet</figcaption></figure><figure><img loading="lazy" src="screens/lesson_feedback_correct.png" alt="Server says correct"><figcaption>Server says correct</figcaption></figure><figure><img loading="lazy" src="screens/lesson_feedback_wrong.png" alt="Server says wrong"><figcaption>Server says wrong</figcaption></figure><figure><img loading="lazy" src="screens/lesson_wordbank.png" alt="Build the sentence"><figcaption>Build the sentence</figcaption></figure><figure><img loading="lazy" src="screens/lesson_listen.png" alt="Listen and choose"><figcaption>Listen and choose</figcaption></figure><figure><img loading="lazy" src="screens/grammar_session.png" alt="Grammar step"><figcaption>Grammar step</figcaption></figure><figure><img loading="lazy" src="screens/hanzi_lab.png" alt="Write the character"><figcaption>Write the character</figcaption></figure></div></div><div class="gsec"><h3>Practice</h3><p class="gb">Everything outside the main lesson path.</p><div class="gal"><figure><img loading="lazy" src="screens/tone_lab_home.png" alt="Tone Lab"><figcaption>Tone Lab</figcaption></figure><figure><img loading="lazy" src="screens/tone_drill.png" alt="Tone drill"><figcaption>Tone drill</figcaption></figure><figure><img loading="lazy" src="screens/trap_duel.png" alt="Trap Duel"><figcaption>Trap Duel</figcaption></figure><figure><img loading="lazy" src="screens/study_home.png" alt="Study"><figcaption>Study</figcaption></figure><figure><img loading="lazy" src="screens/study_review.png" alt="Review"><figcaption>Review</figcaption></figure><figure><img loading="lazy" src="screens/study_mistakes.png" alt="My mistakes"><figcaption>My mistakes</figcaption></figure><figure><img loading="lazy" src="screens/journey_path.png" alt="Journey"><figcaption>Journey</figcaption></figure><figure><img loading="lazy" src="screens/screen_celebrate.png" alt="Finished"><figcaption>Finished</figcaption></figure></div></div><div class="gsec"><h3>Test and talk</h3><p class="gb">The HSK mock exam and the roleplay partner.</p><div class="gal"><figure><img loading="lazy" src="screens/hsk_hub.png" alt="Choose a level"><figcaption>Choose a level</figcaption></figure><figure><img loading="lazy" src="screens/hsk_runner.png" alt="Taking the test"><figcaption>Taking the test</figcaption></figure><figure><img loading="lazy" src="screens/hsk_result.png" alt="Your result"><figcaption>Your result</figcaption></figure><figure><img loading="lazy" src="screens/roleplay_conversation.png" alt="Roleplay"><figcaption>Roleplay</figcaption></figure><figure><img loading="lazy" src="screens/roleplay_summary.png" alt="After a roleplay"><figcaption>After a roleplay</figcaption></figure><figure><img loading="lazy" src="screens/profile_main.png" alt="Profile"><figcaption>Profile</figcaption></figure><figure><img loading="lazy" src="screens/settings_main.png" alt="Settings"><figcaption>Settings</figcaption></figure><figure><img loading="lazy" src="screens/screen_gallery.png" alt="Gallery"><figcaption>Gallery</figcaption></figure></div></div><div class="gsec"><h3>When there is nothing to show</h3><p class="gb">Four states, drawn once, used by every screen in the app. This is the biggest shortcut you have.</p><div class="gal"><figure><img loading="lazy" src="screens/study_empty.png" alt="Empty"><figcaption>Empty</figcaption></figure><figure><img loading="lazy" src="screens/study_offline.png" alt="Offline"><figcaption>Offline</figcaption></figure><figure><img loading="lazy" src="screens/subscription_unavailable.png" alt="Closed"><figcaption>Closed</figcaption></figure><figure><img loading="lazy" src="screens/screen_app_error.png" alt="Error"><figcaption>Error</figcaption></figure></div></div><div class="gsec"><h3>Pieces you can reuse</h3><p class="gb">20 components already exist. You are not starting from a blank page.</p><div class="gal"><figure><img loading="lazy" src="screens/ds_pop_accents.png" alt="Button colours"><figcaption>Button colours</figcaption></figure><figure><img loading="lazy" src="screens/ds_pop_pressed.png" alt="Pressed"><figcaption>Pressed</figcaption></figure><figure><img loading="lazy" src="screens/ds_honest_states.png" alt="The four states"><figcaption>The four states</figcaption></figure><figure><img loading="lazy" src="screens/ds_card.png" alt="Card"><figcaption>Card</figcaption></figure></div></div>
+</section>
+
+<section class="blk">
+  <h2>How things move</h2>
+  <p>The app has one shared set of animation timings. Everything uses them, so the whole
+  product moves like one thing instead of 26 screens each doing their own thing.</p>
+  <p><b>These are already agreed and built. They are not up for redesign</b> — but you
+  should know them, because they shape how anything you draw will feel.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Name</th><th>Time</th><th>What it is</th></tr></thead>
+    <tbody><tr><td><code>popPress / popRelease</code></td><td>60ms / 140ms</td><td>A button pressing down and springing back.</td></tr><tr><td><code>fillFlash</code></td><td>140ms</td><td>An answer tile filling with colour.</td></tr><tr><td><code>sheetRise</code></td><td>320ms</td><td>The feedback card rising from the bottom.</td></tr><tr><td><code>tileTravel</code></td><td>260ms</td><td>A word flying into the sentence.</td></tr><tr><td><code>progressAdvance</code></td><td>400ms</td><td>The progress bar moving forward.</td></tr><tr><td><code>mascotBounce</code></td><td>380ms</td><td>Huahua reacting.</td></tr><tr><td><code>strokeDraw</code></td><td>450ms</td><td>One brush stroke of a character.</td></tr><tr><td><code>toneGlide</code></td><td>700ms</td><td>The dot sliding along a tone curve.</td></tr><tr><td><code>tileFlashStagger</code></td><td>60ms each</td><td>Tiles lighting up one after another.</td></tr><tr><td><code>talkPulse</code></td><td>260ms</td><td>Huahua's mouth while speaking.</td></tr><tr><td><code>captionType</code></td><td>90ms each</td><td>Words appearing as they are spoken.</td></tr></tbody>
+  </table></div>
+  <p style="margin-top:16px"><b>One rule the motion never breaks:</b> nothing celebrates
+  before it is real. Tapping an answer fills the tile — it does not turn green. Green
+  waits until the server says you were right. The app never shows a result it does not
+  actually have yet.</p>
+  <a class="cta" href="demo.html">Try all of it — tap, hold, answer &rarr;</a>
+</section>
+
+<section class="blk">
+  <h2>What is locked, and what is yours</h2>
+  <div class="note">
+  <p><b>Locked — please match it, do not redraw it:</b></p>
+  <ul class="plain">
+    <li><b>Home.</b> Signed off. The card sizes, the tilt, the artwork and the green
+    LANJUTKAN button are all final.</li>
+    <li><b>The animation timings</b> in the table above.</li>
+    <li><b>The four empty states.</b> Their words are deliberate and honest — restyle
+    them, but do not reword them.</li>
+  </ul>
+  </div>
+  <div class="note">
+  <p><b>Yours — open to redesign:</b></p>
+  <ul class="plain">
+    <li><b>19 screens</b> that work but were never really designed.</li>
+    <li><b>6 screens</b> with nothing on them yet: Celebrate, Gallery, Wall, Mastery,
+    Review, and the sign-in screen.</li>
+    <li><b>The 16 question layouts</b> inside a lesson — the most-used pixels in the
+    entire product.</li>
+  </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <h2>Two honest warnings</h2>
+  <p><b>Some screens look finished but are wrong.</b> A character showing the wrong
+  pronunciation still renders perfectly. Check the “Works, but wrong” group above
+  before you assume something is done.</p>
+  <p><b>Nothing here fakes data.</b> If audio is missing, the app says so rather than
+  playing something wrong. If the bamboo balance is 0, it really is 0. Please keep that
+  — an honest empty state is better than a pretty lie.</p>
+</section>
+
+<footer>
+  <p>Screenshots generated from the app build. Status as of August 2026.</p>
+</footer>
+
+</div>
+</body>
+</html>
