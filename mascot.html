@@ -1,0 +1,728 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huahua mascot pack</title>
+<meta name="description" content="The locked Huahua character, every screen pose in the shipping pack, and the rules that govern them.">
+<style>
+@font-face{font-family:Cat;font-weight:400;font-display:swap;src:url(cat-reg.ttf)}
+@font-face{font-family:Cat;font-weight:700;font-display:swap;src:url(cat-bold.ttf)}
+:root{
+--canvas:#FFF8ED; --surface:#FFFDF8; --soft:#F4EDE1; --line:#E4D9C8;
+--ink:#21362A; --muted:#6B675C; --forest:#174C32; --lime:#A8D83E;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--canvas:#121A15; --surface:#1A251E; --soft:#212E25; --line:#2E3D33;
+--ink:#E7EDE4; --muted:#9AA898; --forest:#8FC79E;
+}}
+:root[data-theme="dark"]{
+--canvas:#121A15; --surface:#1A251E; --soft:#212E25; --line:#2E3D33;
+--ink:#E7EDE4; --muted:#9AA898; --forest:#8FC79E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);
+font-family:Cat,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px 90px}
+a{color:var(--forest)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(21px,3.2vw,28px);margin:52px 0 6px;font-weight:700}
+h3{font-size:18px;margin:34px 0 14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.cnt{font-size:12px;font-weight:400;color:var(--muted);border:1px solid var(--line);
+border-radius:999px;padding:1px 9px}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 8px}
+header.top{padding:54px 0 6px}
+.back{display:inline-block;margin-bottom:22px;font-size:14px;text-decoration:none}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:26px 0 6px}
+.hero figure{margin:0;background:var(--surface);border:1px solid var(--line);
+border-radius:20px;padding:18px;text-align:center}
+.hero img{width:100%;max-width:290px;height:auto}
+.hero figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+padding:20px 22px;margin:22px 0}
+.rules ul{margin:10px 0 0;padding-left:20px}
+.rules li{margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+.card{margin:0;background:var(--surface);border:1px solid var(--line);
+border-radius:16px;padding:12px;display:flex;flex-direction:column}
+.shot{background:var(--soft);border-radius:12px;padding:10px;display:flex;
+align-items:center;justify-content:center;min-height:150px}
+.shot img{width:100%;height:auto;display:block}
+figcaption{padding-top:10px}
+.id{font-size:11.5px;color:var(--forest);word-break:break-all}
+.pose{font-size:12.5px;color:var(--muted);margin:6px 0 8px}
+.meta{margin:0;display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.tag.alt{background:var(--soft)}
+.tag.mot{border-color:var(--forest);color:var(--forest)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num{white-space:nowrap;color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.tblwrap{overflow-x:auto}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="back" href="index.html">&larr; back to the overview</a>
+  <h1>The Huahua mascot pack</h1>
+  <p class="lede">One locked character, drawn once and reused nowhere. Every screen
+  state that shows Huahua has its <strong>own</strong> artwork â€” 67 pieces in the
+  shipping pack. This page is the whole set, straight from the pack's manifest.</p>
+</header>
+
+<div class="hero">
+  <figure>
+    <img src="mascot/_master_locked.png" alt="The locked Huahua master character">
+    <figcaption>Locked master â€” the character every pose must preserve</figcaption>
+  </figure>
+  <figure>
+    <img src="mascot/_master_teaching.png" alt="Huahua in the teaching outfit">
+    <figcaption>Teaching outfit â€” used for the app icon and launch</figcaption>
+  </figure>
+</div>
+
+<div class="rules">
+  <strong>The rules that keep this consistent</strong>
+  <ul>
+    <li><strong>Locked design.</strong> The near-white panda, the head and body
+    contour, the two-leaf flower, the soft flat treatment and the visible paw pads
+    are fixed. Anything new must keep them.</li>
+    <li><strong>One pose, one place.</strong> 67 of the 67 pieces are marked
+    must-be-unique: a drawing used on one screen state is never reused on another.</li>
+    <li><strong>Swappable by name.</strong> The app refers to a pose by its id, never by
+    a picture. Replacing the art is a file swap â€” no code change.</li>
+    <li><strong>Motion is metadata.</strong> The pack ships transparent PNGs plus named
+    motion presets, animated by the app. Every preset has a defined
+    reduced-motion fallback, so nothing depends on generated video.</li>
+  </ul>
+</div>
+
+<h2>Outfits</h2>
+<p class="lede">Four learning tracks, each visually distinct, plus a base and a sleep state.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Id</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>daily</code></td><td>sage cardigan with rounded cream collar</td></tr>
+<tr><td><code>hsk</code></td><td>mustard study vest, cream collar, and burgundy study strap</td></tr>
+<tr><td><code>travel</code></td><td>coral travel jacket, pale-yellow scarf, and mustard backpack</td></tr>
+<tr><td><code>business</code></td><td>deep-navy blazer, cream collar, and muted-coral neck scarf</td></tr>
+<tr><td><code>pajamas</code></td><td>pale-lavender pajama top for sleep only</td></tr>
+<tr><td><code>none</code></td><td>locked base design with no track outfit</td></tr>
+</tbody></table></div>
+
+<h2>Motion presets</h2>
+<p class="lede">Six named movements. The app animates the flat PNG; the preset decides how.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Preset</th><th>Movement</th><th>Duration</th><th>Reduced motion</th></tr></thead>
+<tbody>
+<tr><td><code>entrance_rise</code></td><td>fade plus small upward settle</td><td class="num">700 ms</td><td>show static final frame</td></tr>
+<tr><td><code>idle_breathe</code></td><td>subtle 1.0 to 1.025 scale loop</td><td class="num">1800 ms</td><td>show static frame</td></tr>
+<tr><td><code>idle_bob</code></td><td>gentle vertical plus/minus 3px loop</td><td class="num">1600 ms</td><td>show static frame</td></tr>
+<tr><td><code>listen_lean</code></td><td>small attentive lean and settle</td><td class="num">900 ms</td><td>show static frame</td></tr>
+<tr><td><code>think_tilt</code></td><td>small whole-sprite tilt and pause</td><td class="num">1100 ms</td><td>show static frame</td></tr>
+<tr><td><code>celebrate_pop</code></td><td>compact scale-and-rise pop</td><td class="num">650 ms</td><td>show static frame</td></tr>
+</tbody></table></div>
+
+<h2>Every pose in the pack</h2>
+<p class="lede">Grouped by where it appears. The small label under each is the id the
+app asks for.</p>
+<section class="grp">
+<h3>System and launch <span class="cnt">5</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/system_boot_blink.png" alt="eyes closed, waking seated"></div>
+  <figcaption>
+    <code class="id">system.boot_blink</code>
+    <p class="pose">eyes closed, waking seated</p>
+    <p class="meta"><span class="tag">base</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/system_launch_wait.png" alt="standing with paws folded at waist"></div>
+  <figcaption>
+    <code class="id">system.launch_wait</code>
+    <p class="pose">standing with paws folded at waist</p>
+    <p class="meta"><span class="tag">base</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/system_launch_recover.png" alt="kneeling with low open helping paw"></div>
+  <figcaption>
+    <code class="id">system.launch_recover</code>
+    <p class="pose">kneeling with low open helping paw</p>
+    <p class="meta"><span class="tag">base</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/system_login_welcome.png" alt="standing angled greeting"></div>
+  <figcaption>
+    <code class="id">system.login_welcome</code>
+    <p class="pose">standing angled greeting</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/system_profile_avatar.png" alt="front neutral portrait"></div>
+  <figcaption>
+    <code class="id">system.profile_avatar</code>
+    <p class="pose">front neutral portrait</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">portrait</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Onboarding <span class="cnt">12</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_welcome_wave.png" alt="seated upright wave"></div>
+  <figcaption>
+    <code class="id">onboarding.welcome_wave</code>
+    <p class="pose">seated upright wave</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_goal_choose.png" alt="presenting three blank route cards"></div>
+  <figcaption>
+    <code class="id">onboarding.goal_choose</code>
+    <p class="pose">presenting three blank route cards</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_sample_listen.png" alt="ear-touch listening"></div>
+  <figcaption>
+    <code class="id">onboarding.sample_listen</code>
+    <p class="pose">ear-touch listening</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">listen_lean</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_start_level.png" alt="holding blank study card"></div>
+  <figcaption>
+    <code class="id">onboarding.start_level</code>
+    <p class="pose">holding blank study card</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_auth_trust.png" alt="supportive paws together"></div>
+  <figcaption>
+    <code class="id">onboarding.auth_trust</code>
+    <p class="pose">supportive paws together</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_legacy_link.png" alt="holding chain-link prop"></div>
+  <figcaption>
+    <code class="id">onboarding.legacy_link</code>
+    <p class="pose">holding chain-link prop</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_profile_complete.png" alt="holding blank identity card"></div>
+  <figcaption>
+    <code class="id">onboarding.profile_complete</code>
+    <p class="pose">holding blank identity card</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_path_ready.png" alt="forward step with folded map"></div>
+  <figcaption>
+    <code class="id">onboarding.path_ready</code>
+    <p class="pose">forward step with folded map</p>
+    <p class="meta"><span class="tag">travel</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_first_lesson.png" alt="seated with open blank book"></div>
+  <figcaption>
+    <code class="id">onboarding.first_lesson</code>
+    <p class="pose">seated with open blank book</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_completion_celebrate.png" alt="compact joyful hop"></div>
+  <figcaption>
+    <code class="id">onboarding.completion_celebrate</code>
+    <p class="pose">compact joyful hop</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_reminder_bell.png" alt="seated holding bell"></div>
+  <figcaption>
+    <code class="id">onboarding.reminder_bell</code>
+    <p class="pose">seated holding bell</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/onboarding_sentiment_checkin.png" alt="writing in blank notebook"></div>
+  <figcaption>
+    <code class="id">onboarding.sentiment_checkin</code>
+    <p class="pose">writing in blank notebook</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">think_tilt</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Home <span class="cnt">2</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/home_daily_mission.png" alt="seated planner and pencil"></div>
+  <figcaption>
+    <code class="id">home.daily_mission</code>
+    <p class="pose">seated planner and pencil</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/home_offline_reassure.png" alt="standing paw over chest"></div>
+  <figcaption>
+    <code class="id">home.offline_reassure</code>
+    <p class="pose">standing paw over chest</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Journey <span class="cnt">3</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/journey_path_walk.png" alt="mid-step with backpack strap"></div>
+  <figcaption>
+    <code class="id">journey.path_walk</code>
+    <p class="pose">mid-step with backpack strap</p>
+    <p class="meta"><span class="tag">travel</span><span class="tag alt">full body</span><span class="tag mot">idle_bob</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/journey_path_locked.png" alt="standing with compass"></div>
+  <figcaption>
+    <code class="id">journey.path_locked</code>
+    <p class="pose">standing with compass</p>
+    <p class="meta"><span class="tag">travel</span><span class="tag alt">full body</span><span class="tag mot">think_tilt</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/journey_path_complete.png" alt="crouched with blank flag"></div>
+  <figcaption>
+    <code class="id">journey.path_complete</code>
+    <p class="pose">crouched with blank flag</p>
+    <p class="meta"><span class="tag">travel</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Mastery and review <span class="cnt">3</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/mastery_review_stack.png" alt="cross-legged flashcards"></div>
+  <figcaption>
+    <code class="id">mastery.review_stack</code>
+    <p class="pose">cross-legged flashcards</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/mastery_no_reviews.png" alt="reclining with closed deck"></div>
+  <figcaption>
+    <code class="id">mastery.no_reviews</code>
+    <p class="pose">reclining with closed deck</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/review_mistake_repair.png" alt="angled card and pencil"></div>
+  <figcaption>
+    <code class="id">review.mistake_repair</code>
+    <p class="pose">angled card and pencil</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">think_tilt</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Profile and evolution <span class="cnt">9</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_evolution_seedling.png" alt="seated tending a sprout in a garden vignette"></div>
+  <figcaption>
+    <code class="id">profile.evolution_seedling</code>
+    <p class="pose">seated tending a sprout in a garden vignette</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_evolution_curious.png" alt="leaning over a map with a magnifying glass"></div>
+  <figcaption>
+    <code class="id">profile.evolution_curious</code>
+    <p class="pose">leaning over a map with a magnifying glass</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">think_tilt</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_evolution_speaker.png" alt="confidently speaking into a microphone on a small stage"></div>
+  <figcaption>
+    <code class="id">profile.evolution_speaker</code>
+    <p class="pose">confidently speaking into a microphone on a small stage</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_bob</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_evolution_resilient.png" alt="climbing stepping stones toward a raised flag"></div>
+  <figcaption>
+    <code class="id">profile.evolution_resilient</code>
+    <p class="pose">climbing stepping stones toward a raised flag</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_evolution_flourishing.png" alt="celebrating among large blooming flowers and falling petals"></div>
+  <figcaption>
+    <code class="id">profile.evolution_flourishing</code>
+    <p class="pose">celebrating among large blooming flowers and falling petals</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_progress_proud.png" alt="standing with unlabelled progress board"></div>
+  <figcaption>
+    <code class="id">profile.progress_proud</code>
+    <p class="pose">standing with unlabelled progress board</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_import_progress.png" alt="seated inspecting document"></div>
+  <figcaption>
+    <code class="id">profile.import_progress</code>
+    <p class="pose">seated inspecting document</p>
+    <p class="meta"><span class="tag">business</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_import_success.png" alt="document presentation with rounded thumbs-up"></div>
+  <figcaption>
+    <code class="id">profile.import_success</code>
+    <p class="pose">document presentation with rounded thumbs-up</p>
+    <p class="meta"><span class="tag">business</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/profile_import_error.png" alt="calm document troubleshooting"></div>
+  <figcaption>
+    <code class="id">profile.import_error</code>
+    <p class="pose">calm document troubleshooting</p>
+    <p class="meta"><span class="tag">business</span><span class="tag alt">full body</span><span class="tag mot">think_tilt</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Lesson <span class="cnt">7</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/lesson_hint_explain.png" alt="pointer and blank study card"></div>
+  <figcaption>
+    <code class="id">lesson.hint_explain</code>
+    <p class="pose">pointer and blank study card</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/lesson_answer_correct.png" alt="excited rounded thumbs-up"></div>
+  <figcaption>
+    <code class="id">lesson.answer_correct</code>
+    <p class="pose">excited rounded thumbs-up</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/lesson_answer_retry.png" alt="kneeling with card and eraser"></div>
+  <figcaption>
+    <code class="id">lesson.answer_retry</code>
+    <p class="pose">kneeling with card and eraser</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/lesson_listen_prompt.png" alt="ear-touch listening"></div>
+  <figcaption>
+    <code class="id">lesson.listen_prompt</code>
+    <p class="pose">ear-touch listening</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">listen_lean</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/lesson_speak_prompt.png" alt="seated talk gesture"></div>
+  <figcaption>
+    <code class="id">lesson.speak_prompt</code>
+    <p class="pose">seated talk gesture</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_bob</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/lesson_write_prompt.png" alt="pencil to blank writing board"></div>
+  <figcaption>
+    <code class="id">lesson.write_prompt</code>
+    <p class="pose">pencil to blank writing board</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/lesson_complete_celebrate.png" alt="compact happy clap jump"></div>
+  <figcaption>
+    <code class="id">lesson.complete_celebrate</code>
+    <p class="pose">compact happy clap jump</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Tone and Hanzi <span class="cnt">3</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hanzi_practice_trace.png" alt="brush toward blank practice tile"></div>
+  <figcaption>
+    <code class="id">hanzi.practice_trace</code>
+    <p class="pose">brush toward blank practice tile</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/tone_practice_listen.png" alt="headphones listening"></div>
+  <figcaption>
+    <code class="id">tone.practice_listen</code>
+    <p class="pose">headphones listening</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">listen_lean</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/tone_result_progress.png" alt="holding unlabelled sound disk"></div>
+  <figcaption>
+    <code class="id">tone.result_progress</code>
+    <p class="pose">holding unlabelled sound disk</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>HSK mock <span class="cnt">7</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hsk_hub_invite.png" alt="seated at tiny exam desk"></div>
+  <figcaption>
+    <code class="id">hsk.hub_invite</code>
+    <p class="pose">seated at tiny exam desk</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hsk_preflight_ready.png" alt="clipboard and strap check"></div>
+  <figcaption>
+    <code class="id">hsk.preflight_ready</code>
+    <p class="pose">clipboard and strap check</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hsk_running_focus.png" alt="focused desk and pencil"></div>
+  <figcaption>
+    <code class="id">hsk.running_focus</code>
+    <p class="pose">focused desk and pencil</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hsk_processing_wait.png" alt="standing with sand timer"></div>
+  <figcaption>
+    <code class="id">hsk.processing_wait</code>
+    <p class="pose">standing with sand timer</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_bob</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hsk_result_review.png" alt="proud result-sheet presentation"></div>
+  <figcaption>
+    <code class="id">hsk.result_review</code>
+    <p class="pose">proud result-sheet presentation</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hsk_recovery_help.png" alt="kneeling with toolbox"></div>
+  <figcaption>
+    <code class="id">hsk.recovery_help</code>
+    <p class="pose">kneeling with toolbox</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hsk_unavailable.png" alt="seated under plain umbrella"></div>
+  <figcaption>
+    <code class="id">hsk.unavailable</code>
+    <p class="pose">seated under plain umbrella</p>
+    <p class="meta"><span class="tag">hsk</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Roleplay <span class="cnt">12</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_intro_video_call.png" alt="seated low invitation gesture"></div>
+  <figcaption>
+    <code class="id">roleplay.intro_video_call</code>
+    <p class="pose">seated low invitation gesture</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_scenario_picker.png" alt="presenting blank scenario cards"></div>
+  <figcaption>
+    <code class="id">roleplay.scenario_picker</code>
+    <p class="pose">presenting blank scenario cards</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_idle_fullbody.png" alt="seated attentive paws on lap"></div>
+  <figcaption>
+    <code class="id">roleplay.idle_fullbody</code>
+    <p class="pose">seated attentive paws on lap</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_listen_fullbody.png" alt="seated paw against ear"></div>
+  <figcaption>
+    <code class="id">roleplay.listen_fullbody</code>
+    <p class="pose">seated paw against ear</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">listen_lean</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_think_fullbody.png" alt="seated paw under chin"></div>
+  <figcaption>
+    <code class="id">roleplay.think_fullbody</code>
+    <p class="pose">seated paw under chin</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">think_tilt</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_speak_fullbody.png" alt="standing explanatory talk gesture"></div>
+  <figcaption>
+    <code class="id">roleplay.speak_fullbody</code>
+    <p class="pose">standing explanatory talk gesture</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_bob</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_success_fullbody.png" alt="seated two-paw victory clap"></div>
+  <figcaption>
+    <code class="id">roleplay.success_fullbody</code>
+    <p class="pose">seated two-paw victory clap</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_error_fullbody.png" alt="kneeling supporting gesture"></div>
+  <figcaption>
+    <code class="id">roleplay.error_fullbody</code>
+    <p class="pose">kneeling supporting gesture</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_summary_good.png" alt="standing recap-page presentation"></div>
+  <figcaption>
+    <code class="id">roleplay.summary_good</code>
+    <p class="pose">standing recap-page presentation</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">celebrate_pop</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_summary_retry.png" alt="seated low encouragement gesture"></div>
+  <figcaption>
+    <code class="id">roleplay.summary_retry</code>
+    <p class="pose">seated low encouragement gesture</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_chat_avatar.png" alt="three-quarter speaking portrait"></div>
+  <figcaption>
+    <code class="id">roleplay.chat_avatar</code>
+    <p class="pose">three-quarter speaking portrait</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">portrait</span><span class="tag mot">idle_bob</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/roleplay_goodbye_fullbody.png" alt="standing farewell with envelope"></div>
+  <figcaption>
+    <code class="id">roleplay.goodbye_fullbody</code>
+    <p class="pose">standing farewell with envelope</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">entrance_rise</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Hotline <span class="cnt">1</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/hotline_helper_avatar.png" alt="three-quarter listening portrait"></div>
+  <figcaption>
+    <code class="id">hotline.helper_avatar</code>
+    <p class="pose">three-quarter listening portrait</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">portrait</span><span class="tag mot">listen_lean</span></p>
+  </figcaption>
+</figure>
+</div></section>
+<section class="grp">
+<h3>Settings, plan, rest <span class="cnt">3</span></h3>
+<div class="grid">
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/wall_sleep.png" alt="curled asleep with pillow"></div>
+  <figcaption>
+    <code class="id">wall.sleep</code>
+    <p class="pose">curled asleep with pillow</p>
+    <p class="meta"><span class="tag">pajamas</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/subscription_value.png" alt="standing with plain gold disk"></div>
+  <figcaption>
+    <code class="id">subscription.value</code>
+    <p class="pose">standing with plain gold disk</p>
+    <p class="meta"><span class="tag">business</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+<figure class="card">
+  <div class="shot"><img loading="lazy" src="mascot/settings_notification.png" alt="standing with small bell"></div>
+  <figcaption>
+    <code class="id">settings.notification</code>
+    <p class="pose">standing with small bell</p>
+    <p class="meta"><span class="tag">daily</span><span class="tag alt">full body</span><span class="tag mot">idle_breathe</span></p>
+  </figcaption>
+</figure>
+</div></section>
+
+
+<footer>
+Generated from <code>mascot/manifest.json</code> (locked_v1 pack) â€” the same file the
+app reads. Preview images are downscaled for the web; the shipping assets are the
+full-resolution transparent PNGs.
+</footer>
+</div>
+</body>
+</html>
